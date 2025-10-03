@@ -1,0 +1,373 @@
+/* Full-width blauwe/grijze achtergrond voor specifieke secties */
+.section-bg {
+  background: #f5f6f7;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 3rem 0;
+  box-sizing: border-box;
+}
+
+.section-bg .content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+/* Container voor profielfoto en darkmode-knop rechtsboven */
+.profile-header-icons {
+  position: fixed;
+  top: 6px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  z-index: 2000;
+}
+
+.profile-header-icons .profile-avatar-mini {
+  position: static;
+  margin: 0;
+}
+
+.profile-header-icons #dark-toggle {
+  position: static;
+  margin: 0;
+}
+/* Mini profielfoto naast darkmode-knop */
+.profile-avatar-mini {
+  position: fixed;
+  top: 10px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border: 2px solid #fff;
+  background: #eee;
+  z-index: 2000;
+}
+/* Linktree styling */
+.linktree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 3rem 0 4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linktree li {
+  width: 100%;
+  max-width: 350px;
+}
+
+.linktree a {
+  display: block;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #0077cc 0%, #66aaff 100%);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.3s;
+}
+
+.linktree a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  background: linear-gradient(90deg, #005fa3 0%, #3399ff 100%);
+}
+/* Maak de hele lijn van de top 10 klikbaar */
+.top10 li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.2em 0.5em;
+  box-sizing: border-box;
+}
+/* Top 10 lijstitem hover effect */
+.top10 li {
+  transition: transform 0.2s;
+}
+.top10 li:hover {
+  transform: scale(1.15);
+}
+/* Algemene stijl */
+body {
+  font-family: 'Poppins', 'Verdana', Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  background: #f8f5f4;
+  color: #333;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Navigatie */
+header {
+  background: #f1eeec;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.3s, color 0.3s;
+  overflow: hidden; /* Zorgt dat ::after binnen de afgeronde hoeken blijft */
+  background: none; /* Geen standaard achtergrond */
+}
+
+nav a::after {
+  content: '';
+  position: absolute;         /* <-- Toegevoegd */
+  left: 0;                    /* <-- Toegevoegd */
+  bottom: 0;                  /* <-- Toegevoegd */
+  height: 2px;
+  width: 0;
+  background: #0077cc;
+  transition: width 0.3s;
+  border-radius: 0 0 10px 10px; /* <-- Zorgt voor afgeronde onderhoeken */
+}
+
+nav a:hover {
+  background: #0077cc;
+  color: white;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Dark mode navigatie */
+body.dark nav a {
+  color: #eee;
+}
+
+body.dark nav a:hover {
+  color: #66aaff;
+}
+
+/* Dark mode toggle button */
+#dark-toggle {
+  background: #ddd;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-left: 2rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+#dark-toggle:hover {
+  background: #ccc;
+  transform: scale(1.05);
+}
+
+/* Intro */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  margin: 3rem 0;
+  padding: 2rem 0;
+}
+
+.intro img,
+.photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #f1eeec;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.photo:hover,
+.placeholder:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s;
+}
+
+/* Content-secties */
+section {
+  margin-bottom: 4rem;
+  padding: 2rem 2rem;
+}
+
+section h2 {
+  margin-bottom: 1rem;
+}
+
+.content {
+  display: flex;
+  gap: 5rem;
+  align-items: flex-start;
+}
+
+.content.reverse {
+  flex-direction: row-reverse;
+}
+
+figure {
+  margin: 0;
+  text-align: left;
+}
+
+
+img.placeholder,
+.placeholder {
+  width: 550px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #eee;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+/* Top 10 lijst */
+.top10 {
+  columns: 2;
+  list-style: disc;
+  margin-left: 0.5rem;
+}
+
+ul {
+  list-style-type: disc;
+  padding-left: 2rem;
+}
+
+/* Verborgen links in top 10 */
+.hidden-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: default;
+  transition: color 0.3s, text-decoration 0.3s;
+}
+
+.hidden-link:hover {
+  color: #0077cc;
+  text-decoration: underline;
+  text-shadow: 0 0 2px rgba(0,0,0,0.2);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+body.dark .hidden-link:hover {
+  color: #66aaff;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: #eae6e4;
+  margin-top: 5rem;
+  color: #333;
+}
+
+body.dark footer {
+  background: #111;
+  color: #eee;
+}
+
+/* Afwisselend sectie achtergrond */
+section:nth-child(even) {
+  background: #f1f1f1;
+}
+
+body.dark section:nth-child(even) {
+  background: #333;
+}
+
+/* Dark mode */
+body.dark {
+  background: #222;
+  color: #eee;
+}
+
+body.dark header {
+  background: #333;
+}
+
+body.dark #dark-toggle {
+  background: #555;
+  color: #eee;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .intro,
+  .content,
+  .content.reverse {
+    flex-direction: column;
+    text-align: center;
+  }
+  img.placeholder,
+  .intro img,
+  .photo {
+    width: 90vw;
+    max-width: 350px;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #dark-toggle {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+}
+
